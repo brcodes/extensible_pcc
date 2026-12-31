@@ -130,7 +130,7 @@ The repo holds two frameworks. `pypredcoding/` has the extensible models ("-ext"
 | `cd staticPCC/` | `python sPCC_Trainer5Nat.py` | 5 natural images |
 | `cd staticPCC/` | `python sPCC_Trainer.py` | 212 TRACE-like words |
 
-- **rPCC:** all main plots come from `ClassAcc_ExampInp_LexTimeCourse.py`, `LexPredParadigm_PhonClusterData.py`, and `RepSimAnalysis.py`. For additional plots, such as phonological clustering, see Rogers et al. 2026 author Kevin Brown.
+- **rPCC:** all main plots come from `ClassAcc_ExampInp_LexTimeCourse.py`, `LexPredParadigm_PhonClusterData.py`, and `RepSimAnalysis.py`. They also need one extra package: `pip install git+https://github.com/thelahunginjeet/kbutil.git`. For additional plots, such as phonological clustering, see Rogers et al. 2026 author Kevin Brown.
 - **sPCC:** training accuracy plots are generated automatically.
 
 [`LEGACY_README.md`](validated_legacy_models/LEGACY_README.md) has the steps for each figure.
