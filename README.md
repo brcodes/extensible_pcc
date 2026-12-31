@@ -219,7 +219,7 @@ root/
 
 </details>
 
-**The code.** Monica Yi-Chen Li wrote the original "inextensible" codebase, and Bryce Rogers and Kevin S. Brown extended it. Portions were developed in connection with graduate research by B.R. at Oregon State University and by M.Y.-C.L. at the University of Connecticut. Additional, non-academic development by B.R. took place after 2025.
+**The code.** Monica Yi-Chen Li wrote the original "inextensible" codebase, and Bryce Rogers extended it using the equations of Kevin S. Brown. Portions were developed in connection with graduate research by B.R. at Oregon State University and by M.Y.-C.L. at the University of Connecticut. Additional, non-academic development by B.R. took place after 2025.
 
 **The authors,** with their affiliations as listed in the paper:
 
