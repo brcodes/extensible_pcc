@@ -2,7 +2,7 @@
 
 # Extensible Predictive Coding Classifiers
 
-**Brain-inspired networks that learn by predicting their input. Recurrent (rPCC) for speech, static (sPCC) for images, and any shape you can put in a config file.**
+**Flexible, extensible brain-inspired networks that learn by predicting their input. Recurrent (rPCC) for speech, static (sPCC) for images.**
 
 [![Paper: Neural Computation 2026](https://img.shields.io/badge/paper-Neural_Computation_2026-7c3aed)](https://doi.org/10.1162/NECO.a.1570)
 ![Python 3.8 to 3.11](https://img.shields.io/badge/Python-3.8–3.11-3776AB?logo=python&logoColor=white)
@@ -17,36 +17,35 @@
 
 *One timestep of the two-layer rPCC. Each layer first **predicts** itself from the last timestep (orange), then **corrects** that prediction using the errors between layers (blue). The label (purple) only shapes learning. Symbols follow [MODEL_MATH.md](pypredcoding/MODEL_MATH.md).*
 
-I'm a data scientist, and this is the extensible rebuild of the models in [Rogers et al. (2026)](https://doi.org/10.1162/NECO.a.1570), which turned the predictive coding model of vision by [Rao & Ballard (1999)](https://doi.org/10.1038/4580) into classifiers of spoken words and images. The original code was hard-wired to its experiments. Here you can **compress, extend, reshape, and re-task** publication-equivalent models without touching the model code.
+Extensible rebuild of models in [Rogers et al. (2026)](https://doi.org/10.1162/NECO.a.1570), which turned the predictive coding model of vision by [Rao & Ballard (1999)](https://doi.org/10.1038/4580) into classifiers of spoken words and images. The original code was hard-wired to its experiments. Here you can **compress, extend, reshape, and re-task** publication-equivalent models without touching model code.
 
 ## Features
 
-**The science: how prediction becomes recognition**
+**Mechanics: how prediction becomes recognition**
 
-- **Layers predict downward, and errors travel upward.** Each layer guesses the activity of the layer below through its weights `U`. Only what the guess missed, `e = r − U·r_above`, is used to revise the layers. Rao & Ballard proposed this to explain how visual cortex responds to context.
-- **Time is predicted too (rPCC).** Speech unfolds, so each layer also forecasts its own next state through recurrent weights `V`, then corrects the forecast, much like a Kalman filter. The miss, `e′`, is what trains `V`.
+- **Predictive coding process: layers predict downward, and errors travel upward.** Each layer guesses the activity of the layer below through its weights `U`. Only what the guess missed, `e = r − U·r_above`, is used to revise the layers. Rao & Ballard proposed this to explain how visual cortex responds to context.
+- **Time is predicted too (rPCC).** Speech unfolds, so each layer also forecasts its own next state through recurrent weights `V`, then corrects the forecast, cf. the Kalman filter. The miss, `e′`, is what trains `V`.
 - **Learning is local.** Every weight changes by its own error times its own activity. The updates are hand-derived, with no backpropagation through the network.
-- **Labels guide learning, not testing.** In training, the label nudges the top layer toward the right class. At evaluation it plays no part in the answer, and the weights are frozen.
-- **Words compete as they are heard (rPCC).** You can plot how strongly the model favors the target word, words that start alike, and words that rhyme, [moment by moment](pypredcoding/results/plots/exp_260810_142715_plots/5000/avg-activations.diagnostics.mod.recurrent.exp_260810_142715.5000.pydb.png).
-- **Images are seen through receptive fields (sPCC).** Inputs can be split into overlapping patches, as early visual cortex does. The model can then draw [what each layer believes it saw](pypredcoding/results/plots/exp_260811_105026_plots/500/receptive_fields/receptive-fields-image1.mod.static.exp_260811_105026.500.pydb.png).
-- **Priors keep codes simple (sPCC).** Gaussian or sparse priors penalize large activity and weights, so the model favors economical explanations.
+- **rPCC only: words compete as they are heard.** You can plot how strongly the model favors the target word, words that start alike, and words that rhyme, [moment by moment](pypredcoding/results/plots/exp_260810_142715_plots/5000/avg-activations.diagnostics.mod.recurrent.exp_260810_142715.5000.pydb.png).
+- **sPCC only: images are seen through receptive fields.** Inputs can be split into overlapping patches, as early visual cortex does. The model can then draw [what each layer believes it saw](pypredcoding/results/plots/exp_260811_105026_plots/500/receptive_fields/receptive-fields-image1.mod.static.exp_260811_105026.500.pydb.png).
 
-**The architecture: what you can change from a config**
+**Architecture: what you can change from a config**
 
 | | Options |
 |---|---|
-| **Depth and width** | Any number of layers, any size per layer |
-| **Task** | `c1`: top units are the classes. `c2`: a learned readout from a top layer of any size. `None`: unsupervised |
+| **Depth and width** | Any number of layers, any number of elements per layer |
+| **Task** | `c1`: top units are class logits. `c2`: top units are anything/size and a new top-to-label map is learned. `None`: unsupervised |
 | **Activation** | Linear or tanh |
 | **Input** | rPCC: sequences, including uneven lengths. sPCC: tiled or whole, flat or 2D |
-| **First layer (sPCC)** | One flat layer, or one module per image patch |
-| **Inference (sPCC)** | Update states and weights together, settle for a set number of steps, or settle to equilibrium |
-| **Starting states and weights** | Gaussian, sparse, uniform, or zero |
+| **Priors** | Gaussian, sparse, uniform, or zero |
+| **sPCC only: first layer receptive fields** | One flat layer, or one module per image patch |
+| **sPCC only: training and inference modes** | Update states and weights together, settle for a set number of steps, or settle to equilibrium |
 
-**The engineering**
 
-- **One text file per experiment.** Configs are validated before training starts, with errors that say what to fix.
-- **Reproducible.** Separate seeds control initialization and shuffling, so a run can be repeated exactly.
+**Engineering: software and use**
+
+- **One config per experiment.** Configs are validated before training starts, with errors that say what to fix.
+- **Reproducible.** Separate seeds control initialization and epoch shuffling, so a run can be repeated exactly.
 - **Made for long runs.** Checkpoint, resume, or branch from another experiment. rPCC learning rates can follow a schedule.
 - **Grid search built in.** Sweep any value, even one nested inside a schedule. A failed run is logged and the rest continue.
 - **Diagnostics you can read.** Each run logs costs, accuracy, and [training KPIs](pypredcoding/TRAINING_KPIs.md) that flag instability, and can save plots.
@@ -57,10 +56,10 @@ I'm a data scientist, and this is the extensible rebuild of the models in [Roger
 | Model | Task | Accuracy on the training set |
 |---|---|---|
 | rPCC | 12 CVCV words | [100% by about 2,000 epochs](pypredcoding/results/plots/exp_260810_142715_plots/5000/eval-accuracy-during-training.diagnostics.mod.recurrent.exp_260810_142715.5000.pydb.png) |
-| sPCC | 5 natural images | [100% within 500 epochs](pypredcoding/results/plots/exp_260811_105026_plots/500/eval-accuracy-during-training.diagnostics.mod.static.exp_260811_105026.500.pydb.png) |
-| sPCC | 212 TRACE-like words | [about 80% within 1,000 epochs](pypredcoding/results/plots/exp_260810_203406_plots/1000/eval-accuracy-during-training.diagnostics.mod.static.exp_260810_203406.1000.pydb.png) |
+| sPCC | 5 natural images | [100% by about 350 epochs](pypredcoding/results/plots/exp_260811_105026_plots/500/eval-accuracy-during-training.diagnostics.mod.static.exp_260811_105026.500.pydb.png) |
+| sPCC | 212 TRACE-like words | [about 80% by about 1,000 epochs](pypredcoding/results/plots/exp_260810_203406_plots/1000/eval-accuracy-during-training.diagnostics.mod.static.exp_260810_203406.1000.pydb.png) |
 
-## Use it yourself
+## Use them yourself
 
 You need Python 3.8 to 3.11.
 
@@ -91,7 +90,7 @@ ssqr={0:10, 1:10, 2:10, 3:5}  # error scaling, input included
 ssqV={1:1, 2:1, 3:1}
 ```
 
-**Make a dataset:** run `python data.py --SETNAME`, or edit `data.py` to add a new set. `SETNAME` is one of:
+**Make a pre-configured dataset:** run `python data.py --SETNAME`, or edit `data.py` to add a new set. `SETNAME` is one of:
 
 - `cvcv12`, `trace212`, `raonaturalimages5` (Rogers et al. 2026)
 - `tom3phon3let_16set`, `tom3phon3let_4set` (cochleograms of 3-letter CVC words)
@@ -111,14 +110,14 @@ python tests/test_smoke_1input.py --model rPCC --task cvcv12         # one input
 python tests/test_equivalence_3epoch.py --model rPCC --task cvcv12   # three epochs, old code vs. new
 ```
 
-The construction harness reflects the wiring as of August 2026. If a parity test says a dataset does not match, regenerate it with `data.py`.
+The construction harness reflects the wiring as of August 2026.
 
 **Read further:**
 
 - [`MODEL_MATH.md`](pypredcoding/MODEL_MATH.md): detailed, comprehensive, human-audited equations
 - [`CONFIG_README.md`](pypredcoding/CONFIG_README.md): the config API, with every parameter explained
 - [`CONSTRUCTION_HARNESS.md`](pypredcoding/CONSTRUCTION_HARNESS.md): what the test harness covers
-- [`REPRODUCE_ROGERS_ETAL_2026.md`](pypredcoding/documents/REPRODUCE_ROGERS_ETAL_2026.md): how the published results are reproduced
+- [`REPRODUCE_ROGERS_ETAL_2026.md`](pypredcoding/documents/REPRODUCE_ROGERS_ETAL_2026.md): how the published results can be reproduced
 
 ## The original models
 
@@ -219,6 +218,6 @@ root/
 
 </details>
 
-**The code.** Monica Yi-Chen Li wrote the original "inextensible" codebase, and Bryce Rogers extended it using the equations of Kevin S. Brown. Portions were developed in connection with graduate research by B.R. at Oregon State University and by M.Y.-C.L. at the University of Connecticut. Additional, non-academic development by B.R. took place after 2025.
+**The code.** Monica Yin-Chen Li wrote the original "inextensible" codebase, and Bryce Rogers extended it using the equations of Kevin S. Brown. Portions were developed in connection with graduate research by B.R. at Oregon State University and by M.Y.-C.L. at the University of Connecticut. Additional, non-academic development by B.R. took place after 2025.
 
 This statement describes the project's history and does not identify the copyright holder of the software, grant reuse rights, or imply endorsement by any institution named here. The article is © 2026 Massachusetts Institute of Technology.
