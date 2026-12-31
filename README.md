@@ -221,12 +221,4 @@ root/
 
 **The code.** Monica Yi-Chen Li wrote the original "inextensible" codebase, and Bryce Rogers extended it using the equations of Kevin S. Brown. Portions were developed in connection with graduate research by B.R. at Oregon State University and by M.Y.-C.L. at the University of Connecticut. Additional, non-academic development by B.R. took place after 2025.
 
-**The authors,** with their affiliations as listed in the paper:
-
-- **Bryce Rogers:** School of Chemical, Biological, and Environmental Engineering, Oregon State University
-- **Monica Yi-Chen Li:** Department of Psychological Sciences, University of Connecticut
-- **Thomas Hannagan:** Department of Psychological Sciences, University of Connecticut; Stellantis Group, Paris
-- **James S. Magnuson:** Department of Psychological Sciences, University of Connecticut; BCBL, Basque Center on Cognition, Brain and Language; Ikerbasque, Basque Foundation for Science
-- **Kevin S. Brown:** School of Chemical, Biological, and Environmental Engineering and Department of Pharmaceutical Sciences, Oregon State University
-
 This statement describes the project's history and does not identify the copyright holder of the software, grant reuse rights, or imply endorsement by any institution named here. The article is © 2026 Massachusetts Institute of Technology.
