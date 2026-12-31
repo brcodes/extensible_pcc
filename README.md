@@ -5,7 +5,7 @@
 **Brain-inspired networks that learn by predicting their input. Recurrent (rPCC) for speech, static (sPCC) for images, and any shape you can put in a config file.**
 
 [![Paper: Neural Computation 2026](https://img.shields.io/badge/paper-Neural_Computation_2026-7c3aed)](https://doi.org/10.1162/NECO.a.1570)
-![Python 3.11, or 3.8 for legacy](https://img.shields.io/badge/Python-3.11_%7C_3.8_for_legacy-3776AB?logo=python&logoColor=white)
+![Python 3.8 to 3.11](https://img.shields.io/badge/Python-3.8–3.11-3776AB?logo=python&logoColor=white)
 ![NumPy, no autograd](https://img.shields.io/badge/NumPy-no_autograd-013243?logo=numpy&logoColor=white)
 ![Seeded and deterministic](https://img.shields.io/badge/runs-seeded_%26_deterministic-18bc9c)
 
@@ -62,7 +62,7 @@ I'm a data scientist, and this is the extensible rebuild of the models in [Roger
 
 ## Use it yourself
 
-**Python 3.11** is the primary version. Use **Python 3.8** if you want full legacy functionality, including the parity tests that compare the extensible models with the originals.
+You need Python 3.8 to 3.11.
 
 ```bash
 git clone https://github.com/brcodes/extensible_pcc.git
@@ -103,7 +103,7 @@ python generate_grid_search_configs.py
 python train_model.py --config config/configs_grid_search_YYMMDD_HHMMSS
 ```
 
-**Check your changes** (use Python 3.8 for the two parity tests):
+**Check your changes:**
 
 ```bash
 python tests/test_model_construction.py                              # new shapes still work?
