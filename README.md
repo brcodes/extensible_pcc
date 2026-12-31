@@ -158,6 +158,9 @@ The repo holds two frameworks. `pypredcoding/` has extensible ("-ext") models an
 
 </details>
 
+**The code.** Monica Yin-Chen Li wrote the original "inextensible" codebase, and Bryce Rogers extended it using the equations of Kevin S. Brown. Portions were developed in connection with graduate research by B.R. at Oregon State University and by M.Y.-C.L. at the University of Connecticut. Additional, non-academic development by B.R. took place after 2025.
+
+This statement describes the project's history and does not identify the copyright holder of the software, grant reuse rights, or imply endorsement by any institution named here. The article is © 2026 Massachusetts Institute of Technology.
 
 <details>
 <summary><b>File tree</b></summary>
@@ -218,7 +221,3 @@ root/
 ```
 
 </details>
-
-**The code.** Monica Yin-Chen Li wrote the original "inextensible" codebase, and Bryce Rogers extended it using the equations of Kevin S. Brown. Portions were developed in connection with graduate research by B.R. at Oregon State University and by M.Y.-C.L. at the University of Connecticut. Additional, non-academic development by B.R. took place after 2025.
-
-This statement describes the project's history and does not identify the copyright holder of the software, grant reuse rights, or imply endorsement by any institution named here. The article is © 2026 Massachusetts Institute of Technology.
