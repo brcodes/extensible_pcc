@@ -197,9 +197,36 @@ root/
 
 ## Attribution
 
-Portions of this software were developed by Bryce Rogers at Oregon State University
-in connection with graduate research, as well as by Monica Yin-Chen Li at the University of Connecticut in connection with graduate research. Additional, non-academic development by B.R. took place after 2025.
+**The paper.** These models come from the following article. Please cite it if you use them in your work:
 
-This statement describes the project's history and does not identify the
-copyright holder, grant reuse rights, or imply endorsement by Oregon State
-University or the University of Connecticut.
+> Rogers, B., Li, M. Y.-C., Hannagan, T., Magnuson, J. S., & Brown, K. S. (2026). Extending a Formal Model of Predictive Coding to Human Spoken Word Recognition. *Neural Computation*, *38*(10), 1872–1911. https://doi.org/10.1162/NECO.a.1570
+
+<details>
+<summary><b>BibTeX</b></summary>
+
+```bibtex
+@article{rogers2026extending,
+  title   = {Extending a Formal Model of Predictive Coding to Human Spoken Word Recognition},
+  author  = {Rogers, Bryce and Li, Monica Yi-Chen and Hannagan, Thomas and Magnuson, James S. and Brown, Kevin S.},
+  journal = {Neural Computation},
+  volume  = {38},
+  number  = {10},
+  pages   = {1872--1911},
+  year    = {2026},
+  doi     = {10.1162/NECO.a.1570}
+}
+```
+
+</details>
+
+**The code.** Monica Yi-Chen Li wrote the original "inextensible" codebase, and Bryce Rogers and Kevin S. Brown extended it. Portions were developed in connection with graduate research by B.R. at Oregon State University and by M.Y.-C.L. at the University of Connecticut. Additional, non-academic development by B.R. took place after 2025.
+
+**The authors,** with their affiliations as listed in the paper:
+
+- **Bryce Rogers:** School of Chemical, Biological, and Environmental Engineering, Oregon State University
+- **Monica Yi-Chen Li:** Department of Psychological Sciences, University of Connecticut
+- **Thomas Hannagan:** Department of Psychological Sciences, University of Connecticut; Stellantis Group, Paris
+- **James S. Magnuson:** Department of Psychological Sciences, University of Connecticut; BCBL, Basque Center on Cognition, Brain and Language; Ikerbasque, Basque Foundation for Science
+- **Kevin S. Brown:** School of Chemical, Biological, and Environmental Engineering and Department of Pharmaceutical Sciences, Oregon State University
+
+This statement describes the project's history and does not identify the copyright holder of the software, grant reuse rights, or imply endorsement by any institution named here. The article is © 2026 Massachusetts Institute of Technology.
