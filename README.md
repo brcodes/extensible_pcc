@@ -21,7 +21,7 @@ Extensible rebuild of models in [Rogers et al. (2026)](https://doi.org/10.1162/N
 
 ## Features
 
-**Mechanics: how prediction becomes recognition**
+**How prediction becomes recognition**
 
 - **Predictive coding process: layers predict downward, and errors travel upward.** Each layer guesses the activity of the layer below through its weights `U`. Only what the guess missed, `e = r − U·r_above`, is used to revise the layers. Rao & Ballard proposed this to explain how visual cortex responds to context.
 - **Time is predicted too (rPCC).** Speech unfolds, so each layer also forecasts its own next state through recurrent weights `V`, then corrects the forecast, cf. the Kalman filter. The miss, `e′`, is what trains `V`.
@@ -29,7 +29,7 @@ Extensible rebuild of models in [Rogers et al. (2026)](https://doi.org/10.1162/N
 - **rPCC only: words compete as they are heard.** You can plot how strongly the model favors the target word, words that start alike, and words that rhyme, [moment by moment](pypredcoding/results/plots/exp_260810_142715_plots/5000/avg-activations.diagnostics.mod.recurrent.exp_260810_142715.5000.pydb.png).
 - **sPCC only: images are seen through receptive fields.** Inputs can be split into overlapping patches, as early visual cortex does. The model can then draw [what each layer believes it saw](pypredcoding/results/plots/exp_260811_105026_plots/500/receptive_fields/receptive-fields-image1.mod.static.exp_260811_105026.500.pydb.png).
 
-**Architecture: what you can change from a config**
+**What you can change from a config**
 
 | | Options |
 |---|---|
@@ -42,7 +42,7 @@ Extensible rebuild of models in [Rogers et al. (2026)](https://doi.org/10.1162/N
 | **sPCC only: training and inference modes** | Update states and weights together, settle for a set number of steps, or settle to equilibrium |
 
 
-**Engineering: software and use**
+**Software details**
 
 - **One config per experiment.** Configs are validated before training starts, with errors that say what to fix.
 - **Reproducible.** Separate seeds control initialization and epoch shuffling, so a run can be repeated exactly.
@@ -102,12 +102,12 @@ python generate_grid_search_configs.py
 python train_model.py --config config/configs_grid_search_YYMMDD_HHMMSS
 ```
 
-**Check your changes:**
+**Check any re-wiring you do:**
 
 ```bash
-python tests/test_model_construction.py                              # new shapes still work?
-python tests/test_smoke_1input.py --model rPCC --task cvcv12         # one input, old code vs. new
-python tests/test_equivalence_3epoch.py --model rPCC --task cvcv12   # three epochs, old code vs. new
+python tests/test_model_construction.py                              # did you break anything? basic construction sweep
+python tests/test_smoke_1input.py --model rPCC --task cvcv12         # did you break or misalign anything? one trn input, legacy code vs. new
+python tests/test_equivalence_3epoch.py --model rPCC --task cvcv12   # did you break or misalign anything? three trn epochs, legacy code vs. new
 ```
 
 The construction harness reflects the wiring as of August 2026.
@@ -121,7 +121,7 @@ The construction harness reflects the wiring as of August 2026.
 
 ## The original models
 
-The repo holds two frameworks. `pypredcoding/` has the extensible models ("-ext") described above. `validated_legacy_models/` has the functionally "inextensible" ones ("-inext"): a close sibling of the repository submitted with Rogers et al. (2026), with the original wiring, artifacts, and plots. Use it to reproduce the paper's figures.
+The repo holds two frameworks. `pypredcoding/` has extensible ("-ext") models and `validated_legacy_models/` has the inextensible ("-inext") ones; the latter is a close sibling of the repository submitted for Rogers et al. (2026), with original wiring, artifacts, and plots. Use it to reproduce most of the paper's key figures.
 
 | From `validated_legacy_models/` | Run | Task |
 |---|---|---|
@@ -129,10 +129,35 @@ The repo holds two frameworks. `pypredcoding/` has the extensible models ("-ext"
 | `cd staticPCC/` | `python sPCC_Trainer5Nat.py` | 5 natural images |
 | `cd staticPCC/` | `python sPCC_Trainer.py` | 212 TRACE-like words |
 
-- **rPCC:** all main plots come from `ClassAcc_ExampInp_LexTimeCourse.py`, `LexPredParadigm_PhonClusterData.py`, and `RepSimAnalysis.py`. They also need one extra package: `pip install git+https://github.com/thelahunginjeet/kbutil.git`. For additional plots, such as phonological clustering, see Rogers et al. 2026 author Kevin Brown.
+- **rPCC:** all main plots come from `ClassAcc_ExampInp_LexTimeCourse.py`, `LexPredParadigm_PhonClusterData.py`, and `RepSimAnalysis.py`. They also need one extra package: `pip install git+https://github.com/thelahunginjeet/kbutil.git`. For additional plots, such as phonological clustering, contact Rogers et al. 2026 corresponding author Kevin Brown.
 - **sPCC:** training accuracy plots are generated automatically.
 
 [`LEGACY_README.md`](validated_legacy_models/LEGACY_README.md) has the steps for each figure.
+
+## Attribution
+
+**The paper.** These models come from the following article. Please cite it if you use them in your work:
+
+> Rogers, B., Li, M. Y.-C., Hannagan, T., Magnuson, J. S., & Brown, K. S. (2026). Extending a Formal Model of Predictive Coding to Human Spoken Word Recognition. *Neural Computation*, *38*(10), 1872–1911. https://doi.org/10.1162/NECO.a.1570
+
+<details>
+<summary><b>BibTeX</b></summary>
+
+```bibtex
+@article{rogers2026extending,
+  title   = {Extending a Formal Model of Predictive Coding to Human Spoken Word Recognition},
+  author  = {Rogers, Bryce and Li, Monica Yi-Chen and Hannagan, Thomas and Magnuson, James S. and Brown, Kevin S.},
+  journal = {Neural Computation},
+  volume  = {38},
+  number  = {10},
+  pages   = {1872--1911},
+  year    = {2026},
+  doi     = {10.1162/NECO.a.1570}
+}
+```
+
+</details>
+
 
 <details>
 <summary><b>File tree</b></summary>
@@ -190,30 +215,6 @@ root/
     ├── LEGACY_README.md
     ├── recurrentPCC/...
     └── staticPCC/...
-```
-
-</details>
-
-## Attribution
-
-**The paper.** These models come from the following article. Please cite it if you use them in your work:
-
-> Rogers, B., Li, M. Y.-C., Hannagan, T., Magnuson, J. S., & Brown, K. S. (2026). Extending a Formal Model of Predictive Coding to Human Spoken Word Recognition. *Neural Computation*, *38*(10), 1872–1911. https://doi.org/10.1162/NECO.a.1570
-
-<details>
-<summary><b>BibTeX</b></summary>
-
-```bibtex
-@article{rogers2026extending,
-  title   = {Extending a Formal Model of Predictive Coding to Human Spoken Word Recognition},
-  author  = {Rogers, Bryce and Li, Monica Yi-Chen and Hannagan, Thomas and Magnuson, James S. and Brown, Kevin S.},
-  journal = {Neural Computation},
-  volume  = {38},
-  number  = {10},
-  pages   = {1872--1911},
-  year    = {2026},
-  doi     = {10.1162/NECO.a.1570}
-}
 ```
 
 </details>
