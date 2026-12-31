@@ -130,7 +130,7 @@ The repo holds two frameworks. `pypredcoding/` has the extensible models ("-ext"
 | `cd staticPCC/` | `python sPCC_Trainer5Nat.py` | 5 natural images |
 | `cd staticPCC/` | `python sPCC_Trainer.py` | 212 TRACE-like words |
 
-- **rPCC:** all main plots come from `ClassAcc_ExampInp_LexTimeCourse.py`, `LexPredParadigm_PhonClusterData.py`, and `RepSimAnalysis.py`. For additional plots, such as phonological clustering, see Rogers et al. 2026 author Kevin Brown.
+- **rPCC:** all main plots come from `ClassAcc_ExampInp_LexTimeCourse.py`, `LexPredParadigm_PhonClusterData.py`, and `RepSimAnalysis.py`. They also need one extra package: `pip install git+https://github.com/thelahunginjeet/kbutil.git`. For additional plots, such as phonological clustering, see Rogers et al. 2026 author Kevin Brown.
 - **sPCC:** training accuracy plots are generated automatically.
 
 [`LEGACY_README.md`](validated_legacy_models/LEGACY_README.md) has the steps for each figure.
@@ -197,9 +197,28 @@ root/
 
 ## Attribution
 
-Portions of this software were developed by Bryce Rogers at Oregon State University
-in connection with graduate research, as well as by Monica Yin-Chen Li at the University of Connecticut in connection with graduate research. Additional, non-academic development by B.R. took place after 2025.
+**The paper.** These models come from the following article. Please cite it if you use them in your work:
 
-This statement describes the project's history and does not identify the
-copyright holder, grant reuse rights, or imply endorsement by Oregon State
-University or the University of Connecticut.
+> Rogers, B., Li, M. Y.-C., Hannagan, T., Magnuson, J. S., & Brown, K. S. (2026). Extending a Formal Model of Predictive Coding to Human Spoken Word Recognition. *Neural Computation*, *38*(10), 1872–1911. https://doi.org/10.1162/NECO.a.1570
+
+<details>
+<summary><b>BibTeX</b></summary>
+
+```bibtex
+@article{rogers2026extending,
+  title   = {Extending a Formal Model of Predictive Coding to Human Spoken Word Recognition},
+  author  = {Rogers, Bryce and Li, Monica Yi-Chen and Hannagan, Thomas and Magnuson, James S. and Brown, Kevin S.},
+  journal = {Neural Computation},
+  volume  = {38},
+  number  = {10},
+  pages   = {1872--1911},
+  year    = {2026},
+  doi     = {10.1162/NECO.a.1570}
+}
+```
+
+</details>
+
+**The code.** Monica Yi-Chen Li wrote the original "inextensible" codebase, and Bryce Rogers extended it using the equations of Kevin S. Brown. Portions were developed in connection with graduate research by B.R. at Oregon State University and by M.Y.-C.L. at the University of Connecticut. Additional, non-academic development by B.R. took place after 2025.
+
+This statement describes the project's history and does not identify the copyright holder of the software, grant reuse rights, or imply endorsement by any institution named here. The article is © 2026 Massachusetts Institute of Technology.
