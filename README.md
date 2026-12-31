@@ -1,14 +1,15 @@
-# Arbitrarily-Extensible Recurrent or Static Predictive Coding Classifiers (rPCC or sPCC)
-## Upgrades hard-coded (i.e., 'inextensible') legacy repo accepted for Rogers et al. 2026 (Neural Computation)
+# Extensible Recurrent or Static Predictive Coding Classifiers (rPCC or sPCC)
+## cf. Rao & Ballard (1999)
+### Updates hard-coded 'inextensible' (legacy) repo associated with Rogers et al. (2026)
 ## Extensible Models
 ### pypredcoding/
 
-- **arbitrarily extensible models** and training, evaluation interface. *Compress, extend, reshape and re-task publication-equivalent models according to user preference.* Often called "-ext" models.
+- **arbitrarily extensible models** and training, evaluation interface. *Compress, extend, reshape and re-task publication-equivalent models according to user preference.* Called "-ext" models.
 - Check out:
     - `MODEL_MATH.md` (*detailed, comprehensive human-audited equations*)
     - `CONFIG_README.md` (*config API: understand your training entrypoints*)
-    - `CONSTRUCTION_HARNESS.md` (*test harness letting you know if you broke something such that arbitrary compression/extension/reshaping/re-tasking cannot take place according to current wiring as of Aug 2026*). 
-- Train models by parameterizing with the following format and running:
+    - `CONSTRUCTION_HARNESS.md` (*test harness letting you know if you broke arbitrary compression/extension/reshaping/re-tasking, according to Aug 2026 wiring*). 
+- Train models by parameterizing with a config_...txt and running:
     ```cd pypredcoding/
     python train_model.py --config config/CONFIG_NAME
     ```
@@ -19,7 +20,7 @@
     config_sPCC_Rogers_2026_raonaturalimages5_frozen_baseline.txt
     config_sPCC_Rogers_2026_trace212_frozen_baseline.txt
     ```
-  You will reproduce publication models by classification task (*12 CVCV words*, *5 natural images*, *212 TRACE-like images/words*).
+  You reproduce Rogers et al. 2026 models according to classification task index (*12 CVCV words*, *5 natural images*, *212 TRACE-like images/words*).
 - Regenerate a dataset:
     ```
     python data.py --SETNAME
@@ -40,12 +41,12 @@
 
 ## Inextensible Models
 ### validated_legacy_models/
-- **functionally "inextensible" legacy models** and training, evaluation interface. *Reproduce publication models using the original framework, with original artifacts, plots, and wiring, using a close sibling of the original submitted repository for Rogers et al.* Often called "-inext" models.
+- **(functionally) "inextensible" legacy models** and training, evaluation interface. *Reproduce publication models using the original framework, with original artifacts, plots, and wiring, using a close sibling of the original submitted repository for Rogers et al. 2026.* Called "-inext" models.
     - `cd validated_legacy_models/`
 - rPCC
     - `cd recurrentPCC/`
     - `python rPCC_Trainer.py` (12 CVCV)
-    - rPCC *all main plots* in ClassAcc...py, LexPred...py, RepSim...py (`see LEGACY_README.md`). See corresponding Rogers et al. 2026 author Kevin Brown for additional plots (e.g. *phonologic clustering*).
+    - rPCC *all main plots* in ClassAcc...py, LexPred...py, RepSim...py (`see LEGACY_README.md`). See corresponding Rogers et al. 2026 author Kevin Brown for additional plots (e.g. *phonological clustering*).
 - sPCC
     - `cd staticPCC/`
     - `python sPCC_Trainer5Nat.py` (5 Nat Imgs) 
